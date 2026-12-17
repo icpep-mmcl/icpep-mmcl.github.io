@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#570a16" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC&family=Instrument+Serif&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/jpeg" href="./src/logo/logo.jpg" />
     <meta
       name="description"
       content="A visual collage celebrating ICpEP-MMCL."
@@ -11,16 +18,34 @@
     <title>ICpEP-MMCL</title>
   </head>
   <body>
-    <main class="gallery" aria-label="Photo collage">
-      <div class="collage" id="collage" aria-hidden="true"></div>
-      <iframe
-        class="gradient-overlay"
-        src="https://backgrounds.supply/gradient-lab/embed#s=eyJtIjoicGxhc21hIiwiYyI6WyIjMGYwMTAxIiwiIzQ2MDAwMiIsIiM3NjAwMDIiLCIjYTMwMDA1IiwiI2QwMDAwMiIsIiNjZWNjZDMiLCIjMDAwMDAwIiwiIzAwMDAwMCJdLCJvIjpbWzAuMDY2LDAuMDc3XSxbMC4wMDEsLTAuMTU4XSxbLTAuMDYyLC0wLjA2OF0sWy0wLjA0NCwwLjA3Nl0sWy0wLjAwMiwwLjE5NF0sWzAuMDExLC0wLjAxXSxbMCwwXSxbMCwwXV0sIm4iOjUsImIiOjEuMTcsImsiOjEuMDIsInMiOjEuMDUsImciOjAuMDE0LCJwIjp7InVfem9vbSI6MS40LCJ1X2NvbXBsZXhpdHkiOjMsInVfc21vb3RoIjowLjYsInVfc3BlZWQiOjAuNH0sInYiOjIsInBsIjp7InMiOiJsaW5lYXIifSwiZngiOnsiZ3QiOiJmaWxtIiwiZ2EiOnRydWV9fQ"
-        title="Decorative red gradient overlay"
-        aria-hidden="true"
-        tabindex="-1"
-        allow="fullscreen"
-      ></iframe>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="https://github.com/icpep-mmcl" target="_blank">GitHub</a>
+        <a href="https://www.facebook.com/icpepmmcl" target="_blank">Facebook</a>
+      </nav>
+    </header>
+    <main>
+      <section class="gallery" aria-label="Photo collage">
+        <div class="collage" id="collage" aria-hidden="true"></div>
+        <iframe
+          class="gradient-overlay"
+          src="https://backgrounds.supply/gradient-lab/embed#s=eyJtIjoiaGFsZnRvbmUiLCJjIjpbIiNmZjc0MDAiLCIjMGYwMTAxIiwiIzQ2MDAwMiIsIiNhMzAwMDUiLCIjNDYwMjAyIiwiI2NlY2NkMyIsIiMwMDAwMDAiLCIjMDAwMDAwIl0sIm8iOltbMC4wNjYsMC4wNzddLFswLjAwMSwtMC4xNThdLFstMC4wNjIsLTAuMDY4XSxbLTAuMDQ0LDAuMDc2XSxbLTAuMDAyLDAuMTk0XSxbMC4wMTEsLTAuMDFdLFswLDBdLFswLDBdXSwibiI6NSwiYiI6MSwiayI6MSwicyI6MSwiZyI6MC4yNSwicCI6eyJ1X2RvdERlbnNpdHkiOjgwLCJ1X2RvdFNjYWxlIjowLjQsInVfem9vbSI6MS40LCJ1X3NwZWVkIjowLjExLCJ1X3dhcnAiOjAuMTksInVfaW52ZXJ0IjowfSwidiI6MiwicGwiOnsicyI6Im9rbGFiIn0sImZ4Ijp7InRtIjoiYWNlcyIsImV4IjowLjIsImd0IjoiZmlsbSIsImdhIjp0cnVlLCJ2ZyI6MSwiZ3IiOjAuNDgsImdjIjowLjk2LCJncyI6MS43NSwidnMiOjAuMiwidmYiOjAuNjcsImR0Ijp0cnVlLCJkbCI6OCwiZGMiOjF9fQ"
+          title="Decorative red gradient overlay"
+          aria-hidden="true"
+          tabindex="-1"
+          allow="fullscreen"
+        ></iframe>
+        <div class="hero-copy">
+          <div class="hero-copy__content">
+            <p class="hero-copy__institute">
+              Institute of Computer Engineers of the Philippines
+            </p>
+            <h1 class="hero-copy__college">Mapúa Malayan Colleges Laguna</h1>
+          </div>
+        </div>
+      </section>
+      <div class="site-content">
+      </div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -22,6 +22,8 @@ const rowLayouts = [
   [2, 4, 3, 3],
   [4, 2, 3, 3],
   [3, 2, 4, 3],
+  [4, 3, 2, 3],
+  [2, 3, 4, 3],
 ];
 const shuffledImages = shuffle([...galleryImages]);
 

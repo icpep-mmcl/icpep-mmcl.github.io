@@ -6,7 +6,9 @@ A full-screen, responsive photo collage for ICpEP-MMCL, built with TypeScript an
 
 Add your photos to `src/assets/gallery/` (create the folder if needed). The gallery automatically discovers images in that folder when Vite builds or serves the site. Supported formats are `.avif`, `.gif`, `.jpeg`, `.jpg`, `.png`, and `.webp`.
 
-On each page load, the gallery shuffles the available photos into four edge-to-edge marquee rows. Each row moves continuously in alternating directions and at a different speed; images repeat as needed to fill the screen. With more than sixteen images, a random selection is shown. If there are no images, the tiles use the gallery's red-toned treatment. Marquee motion respects reduced-motion preferences.
+On each page load, the gallery shuffles the available photos into six edge-to-edge marquee rows inside a slightly tilted, overscanned field. Rows move continuously in alternating directions and at different speeds, behind centered organization text. Images repeat as needed to fill the screen; with more than twenty-four images, a random selection is shown. Marquee motion respects reduced-motion preferences.
+
+The fixed, centered top navigation links to Events and Contact us. The collage remains fixed as the page background while black content scrolls over it with a gradual fade at the top.
 
 Adjust the gradient overlay's opacity by changing `--gradient-overlay-opacity` in `src/style.css` (from `0` for transparent to `1` for fully opaque).
 

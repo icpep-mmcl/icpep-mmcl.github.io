@@ -1,6 +1,7 @@
 :root {
   color-scheme: dark;
-  --gradient-overlay-opacity: 0.65;
+  --gradient-overlay-opacity: 0.75;
+  --marquee-angle: -15deg;
   font-family: "Arial", sans-serif;
   background: #570a16;
   font-synthesis: none;
@@ -14,21 +15,89 @@
 }
 
 html,
-body,
-#app {
+body {
   width: 100%;
   min-width: 320px;
-  height: 100%;
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: #000;
+}
+
+main {
+  padding-top: 100vh;
+  padding-top: 100svh;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  padding-top: 8vw;
+  background: linear-gradient(180deg, rgb(0 0 0 / 42%), transparent);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.site-nav a {
+  position: relative;
+  color: #fff;
+  font-family: "Bona Nova SC", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 160ms ease;
+}
+
+.site-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.35em;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: #d4af37;
+}
+
+.site-nav a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 5px;
 }
 
 .gallery {
-  position: relative;
+  position: fixed;
   isolation: isolate;
+  z-index: 0;
+  inset: 0;
   width: 100%;
   height: 100vh;
   height: 100svh;
@@ -37,6 +106,33 @@ body {
   background:
     radial-gradient(ellipse at 50% 45%, rgb(140 15 38 / 40%), transparent 58%),
     #570a16;
+}
+
+.site-content {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 0, #000 18rem);
+  color: #fff;
+}
+
+.content-section {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: center;
+  padding: clamp(2rem, 8vw, 8rem);
+  scroll-margin-top: 5rem;
+}
+
+.content-section + .content-section {
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.content-section h2 {
+  margin: 0;
+  font-family: "Bona Nova SC", serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 400;
 }
 
 .gallery::before {
@@ -51,13 +147,16 @@ body {
 }
 
 .collage {
-  position: relative;
+  position: absolute;
   z-index: 0;
+  top: -20%;
+  left: -20%;
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
+  width: 140%;
+  height: 140%;
   overflow: hidden;
+  transform: rotate(var(--marquee-angle));
 }
 
 .gradient-overlay {
@@ -80,7 +179,7 @@ body {
 
 .marquee-track {
   display: flex;
-  width: max-content;
+  width: 200%;
   height: 100%;
   animation: marquee var(--marquee-duration) linear infinite;
   will-change: transform;
@@ -92,8 +191,8 @@ body {
 
 .marquee-group {
   display: flex;
-  flex: 0 0 100vw;
-  width: 100vw;
+  flex: 0 0 50%;
+  width: 50%;
   height: 100%;
 }
 
@@ -103,20 +202,6 @@ body {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background:
-    linear-gradient(145deg, rgb(242 213 207 / 14%), transparent 48%),
-    linear-gradient(35deg, #6c1020, #9f2637 48%, #5b0918);
-}
-
-.tile::after {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(155deg, rgb(116 0 21 / 29%), rgb(88 0 18 / 15%) 55%, rgb(59 0 12 / 33%)),
-    linear-gradient(0deg, rgb(255 239 233 / 9%), transparent 42%);
-  content: "";
-  mix-blend-mode: multiply;
-  pointer-events: none;
 }
 
 .tile img {
@@ -124,20 +209,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.82) contrast(1.03);
   opacity: 0.25;
-}
-
-.tile--empty:nth-child(3n + 1) {
-  background:
-    radial-gradient(ellipse at 25% 80%, rgb(243 185 178 / 18%), transparent 44%),
-    linear-gradient(145deg, #a23b47, #64101e 68%);
-}
-
-.tile--empty:nth-child(3n + 2) {
-  background:
-    radial-gradient(ellipse at 78% 20%, rgb(253 228 219 / 14%), transparent 42%),
-    linear-gradient(35deg, #5f0d1b, #9b2939 62%, #721321);
 }
 
 @keyframes marquee {
@@ -146,8 +218,64 @@ body {
   }
 }
 
+.hero-copy {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  padding-left: clamp(1.25rem, 30vw, 8rem);
+  padding-right: clamp(1.25rem, 30vw, 8rem);
+  color: #fff;
+  pointer-events: none;
+}
+
+.hero-copy__content {
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+}
+
+.hero-copy__institute {
+  margin: 0 0 0.28em;
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.hero-copy__college {
+  margin: 0;
+  font-family: "Bona Nova SC", serif;
+  font-size: clamp(2.4rem, 4.6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+@media (max-width: 700px) {
+  .hero-copy__institute {
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+  }
+
+  .hero-copy__college {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
+  }
+
+  .site-nav a,
+  .site-nav a::after {
+    transition: none;
   }
 }
