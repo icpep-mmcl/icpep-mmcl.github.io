@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+  --gradient-overlay-opacity: 0.65;
+  font-family: "Arial", sans-serif;
+  background: #570a16;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+.gallery {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(140 15 38 / 40%), transparent 58%),
+    #570a16;
+}
+
+.gallery::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(135deg, rgb(91 0 17 / 27%), transparent 48%, rgb(74 0 14 / 40%)),
+    radial-gradient(ellipse at center, transparent 35%, rgb(45 0 10 / 34%) 100%);
+}
+
+.collage {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.gradient-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: var(--gradient-overlay-opacity);
+  pointer-events: none;
+}
+
+.marquee-row {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: marquee var(--marquee-duration) linear infinite;
+  will-change: transform;
+}
+
+.marquee-row:nth-child(even) .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee-group {
+  display: flex;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+}
+
+.tile {
+  position: relative;
+  flex: var(--tile-span) 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgb(242 213 207 / 14%), transparent 48%),
+    linear-gradient(35deg, #6c1020, #9f2637 48%, #5b0918);
+}
+
+.tile::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(155deg, rgb(116 0 21 / 29%), rgb(88 0 18 / 15%) 55%, rgb(59 0 12 / 33%)),
+    linear-gradient(0deg, rgb(255 239 233 / 9%), transparent 42%);
+  content: "";
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.82) contrast(1.03);
+  opacity: 0.25;
+}
+
+.tile--empty:nth-child(3n + 1) {
+  background:
+    radial-gradient(ellipse at 25% 80%, rgb(243 185 178 / 18%), transparent 44%),
+    linear-gradient(145deg, #a23b47, #64101e 68%);
+}
+
+.tile--empty:nth-child(3n + 2) {
+  background:
+    radial-gradient(ellipse at 78% 20%, rgb(253 228 219 / 14%), transparent 42%),
+    linear-gradient(35deg, #5f0d1b, #9b2939 62%, #721321);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

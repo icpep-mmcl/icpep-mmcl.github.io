@@ -1,0 +1,6 @@
+node_modules/
+dist/
+/assets/raw_gallery/*
+!/assets/raw_gallery/.gitkeep
+/src/assets/raw_gallery/*
+!/src/assets/raw_gallery/.gitkeep
