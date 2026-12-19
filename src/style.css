@@ -47,8 +47,7 @@ main {
   inset: 0 0 auto;
   display: flex;
   justify-content: flex-start;
-  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 30vw, 8rem);
-  padding-top: 8vw;
+  padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1rem, 5vw, 4rem);
   background: linear-gradient(180deg, rgb(0 0 0 / 42%), transparent);
 }
 
@@ -386,9 +385,7 @@ main {
   inset: 0;
   display: grid;
   place-items: center;
-  padding: clamp(1.25rem, 5vw, 4rem);
-  padding-left: clamp(1.25rem, 30vw, 8rem);
-  padding-right: clamp(1.25rem, 30vw, 8rem);
+  padding: clamp(1rem, 5vw, 4rem);
   color: #fff;
   pointer-events: none;
 }
