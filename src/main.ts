@@ -8,17 +8,7 @@ if (!collageElement) {
   throw new Error("The collage container is missing.");
 }
 
-if (!postGridElement) {
-  throw new Error("The Facebook post grid is missing.");
-}
-
-if (!postStatusElement) {
-  throw new Error("The Facebook post status is missing.");
-}
-
 const collage = collageElement;
-const postGrid = postGridElement;
-const postStatus = postStatusElement;
 
 const galleryImages = Object.values(
   import.meta.glob<string>(
@@ -49,11 +39,16 @@ const postLayouts = [
   "wide",
 ] as const;
 
-void loadFacebookPosts().catch((error: unknown) => {
-  console.error("Failed to load Facebook posts.", error);
-  postStatus.textContent = "Facebook posts are currently unavailable.";
-  postStatus.hidden = false;
-});
+if (postGridElement && postStatusElement) {
+  void loadFacebookPosts(postGridElement, postStatusElement).catch(
+    (error: unknown) => {
+      console.error("Failed to load Facebook posts.", error);
+      postStatusElement.textContent =
+        "Facebook posts are currently unavailable.";
+      postStatusElement.hidden = false;
+    },
+  );
+}
 
 const rowLayouts = [
   [3, 3, 2, 4],
@@ -114,7 +109,10 @@ function shuffle<T>(items: T[]): T[] {
   return items;
 }
 
-async function loadFacebookPosts(): Promise<void> {
+async function loadFacebookPosts(
+  postGrid: HTMLDivElement,
+  postStatus: HTMLParagraphElement,
+): Promise<void> {
   const response = await fetch(`${import.meta.env.BASE_URL}posts.json`, {
     cache: "no-cache",
   });
