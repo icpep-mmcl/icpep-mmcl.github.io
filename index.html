@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC&family=Instrument+Serif&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" type="image/jpeg" href="./src/logo/logo.jpg" />
+    <link rel="icon" type="image/jpeg" href="./src/logo/logo_cut_mono.png" />
     <meta
       name="description"
       content="A visual collage celebrating ICpEP-MMCL."
@@ -20,8 +20,13 @@
   <body>
     <header class="site-header">
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="https://github.com/icpep-mmcl" target="_blank">GitHub</a>
-        <a href="https://www.facebook.com/icpepmmcl" target="_blank">Facebook</a>
+        <a class="site-nav__home" href="/" aria-label="Home">
+          <img src="./src/logo/logo_mono.png" alt="" />
+        </a>
+        <div class="site-nav__links">
+          <a href="https://github.com/icpep-mmcl" target="_blank">GitHub</a>
+          <a href="https://www.facebook.com/icpepmmcl" target="_blank">Facebook</a>
+        </div>
       </nav>
     </header>
     <main>
@@ -44,8 +49,24 @@
           </div>
         </div>
       </section>
+      <!--
       <div class="site-content">
+        <section class="feed-section" aria-label="Recent Facebook posts from ICpEP-MMCL">
+          <p class="post-status" id="post-status" role="status">
+            Loading Facebook posts…
+          </p>
+          <div
+            class="post-grid"
+            id="post-grid"
+            aria-label="Recent posts from the ICpEP-MMCL Facebook page"
+          ></div>
+        </section>
+        <footer class="site-footer">
+          <img src="./src/logo/logo_mono.png" alt="" />
+          <p>ICpEP-MMCL</p>
+        </footer>
       </div>
+      -->
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

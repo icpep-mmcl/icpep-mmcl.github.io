@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark;
+  --content-background: #000;
   --gradient-overlay-opacity: 0.65;
   --marquee-angle: -15deg;
   font-family: "Arial", sans-serif;
@@ -8,6 +9,7 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--content-background);
 }
 
 * {
@@ -19,6 +21,7 @@ body {
   width: 100%;
   min-width: 320px;
   margin: 0;
+  overscroll-behavior-y: none;
 }
 
 html {
@@ -29,6 +32,7 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
   background: #000;
 }
 
@@ -42,13 +46,20 @@ main {
   z-index: 4;
   inset: 0 0 auto;
   display: flex;
-  justify-content: center;
-  padding: clamp(1.25rem, 3vw, 2.5rem);
+  justify-content: flex-start;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 30vw, 8rem);
   padding-top: 8vw;
   background: linear-gradient(180deg, rgb(0 0 0 / 42%), transparent);
 }
 
 .site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.site-nav__links {
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 2.5rem);
@@ -63,6 +74,17 @@ main {
   text-decoration: none;
   text-transform: uppercase;
   transition: color 160ms ease;
+}
+
+.site-nav__home img {
+  display: block;
+  width: 3.75rem;
+  height: 3.75rem;
+  object-fit: contain;
+}
+
+.site-nav__home::after {
+  display: none;
 }
 
 .site-nav a::after {
@@ -111,8 +133,148 @@ main {
 .site-content {
   position: relative;
   z-index: 1;
-  background: linear-gradient(180deg, transparent 0, #000 18rem);
+  background: linear-gradient(180deg, transparent 0, var(--content-background) 18rem);
   color: #fff;
+}
+
+.feed-section {
+  background: linear-gradient(180deg, transparent 0, var(--content-background) 18rem);
+}
+
+.site-footer {
+  display: flex;
+  min-height: 6rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem clamp(1.25rem, 8vw, 8rem);
+  background: var(--content-background);
+  color: rgb(255 255 255 / 62%);
+}
+
+.site-footer img {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+  opacity: 0.72;
+}
+
+.site-footer p {
+  margin: 0;
+  font-family: "Bona Nova SC", serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.post-status {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  margin: 0;
+  padding: 2rem;
+  color: rgb(255 255 255 / 72%);
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  text-align: center;
+}
+
+.post-status[hidden] {
+  display: none;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(15rem, 1fr));
+  grid-auto-rows: minmax(12rem, 18vw);
+  gap: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12rem);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12rem);
+}
+
+.post-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  background: #261316;
+}
+
+.post-card--feature {
+  grid-column: span 3;
+  grid-row: span 2;
+}
+
+.post-card--portrait {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+.post-card--wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.post-card--square {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.post-card__image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: clamp(1rem, 2.5vw, 2.25rem);
+  background: rgb(8 6 8 / 78%);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.post-card:hover .post-card__overlay,
+.post-card:focus-within .post-card__overlay {
+  opacity: 1;
+}
+
+.post-card__preview {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  color: rgb(255 255 255 / 88%);
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(1.15rem, 1.8vw, 2rem);
+  line-height: 1.08;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.post-card__preview:hover,
+.post-card__preview:focus-visible {
+  color: #d4af37;
+}
+
+.post-card__preview:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 5px;
+}
+
+.post-card--empty {
+  background:
+    radial-gradient(ellipse at top left, rgb(212 175 117 / 22%), transparent 65%),
+    #261316;
 }
 
 .content-section {
@@ -253,7 +415,53 @@ main {
   line-height: 1.05;
 }
 
+@media (max-width: 63.99rem) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(11rem, 40vw);
+  }
+
+  .post-card--feature,
+  .post-card--wide {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .post-card--portrait {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+
+  .post-card--square {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 25rem) {
+  .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(12rem, 62vw);
+  }
+
+  .post-card--feature {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+
+  .post-card--portrait,
+  .post-card--wide,
+  .post-card--square {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
 @media (max-width: 700px) {
+  .post-card__overlay {
+    padding: 1rem;
+  }
+
   .hero-copy__institute {
     font-size: clamp(1.1rem, 4vw, 1.5rem);
   }
@@ -272,6 +480,10 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
+  }
+
+  .post-card__overlay {
+    transition: none;
   }
 
   .site-nav a,

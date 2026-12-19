@@ -8,7 +8,9 @@ Add your photos to `src/assets/gallery/` (create the folder if needed). The gall
 
 On each page load, the gallery shuffles the available photos into six edge-to-edge marquee rows inside a slightly tilted, overscanned field. Rows move continuously in alternating directions and at different speeds, behind centered organization text. Images repeat as needed to fill the screen; with more than twenty-four images, a random selection is shown. Marquee motion respects reduced-motion preferences.
 
-The fixed, centered top navigation links to Events and Contact us. The collage remains fixed as the page background while black content scrolls over it with a gradual fade at the top.
+The fixed top navigation places the home logo on the left and social links on the right. The collage remains fixed as the page background while content scrolls over it with a gradual fade. Below the hero, a gapless, responsive gallery displays recent posts from the ICpEP-MMCL Facebook page. A scheduled GitHub Actions workflow fetches posts every six hours and publishes them with the site.
+
+To enable the Facebook feed, add the `FACEBOOK_PAGE_ACCESS_TOKEN` Actions secret and the `FACEBOOK_PAGE_ID` and `FACEBOOK_GRAPH_API_VERSION` Actions variables in the repository settings. The token must have permission to read the Page's published posts. The workflow keeps the token server-side and publishes only post captions, links, and image URLs. Never put the access token in the frontend or commit it to the repository.
 
 Adjust the gradient overlay's opacity by changing `--gradient-overlay-opacity` in `src/style.css` (from `0` for transparent to `1` for fully opaque).
 
